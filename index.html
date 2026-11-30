@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>우리 집 숨은 다자녀·초등 입학 지원금 역산기 | 2026 기준</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23145846'/%3E%3Cpath d='M32 14l15 14h-9v22H26V28h-9z' fill='%23ffffff'/%3E%3C/svg%3E">
 <meta name="description" content="사는 지역과 자녀 수만 넣으면 전기·가스·수도 감면, 아동수당, K-패스, 자동차 취득세, 초등 입학준비금까지 연간 얼마를 돌려받는지 바로 계산합니다. 2026년 12월 확인 기준.">
 <meta property="og:title" content="우리 집 숨은 다자녀·입학 지원금, 연 450만원이었습니다">
 <meta property="og:description" content="지역·자녀 수만 넣으면 끝. 다자녀 공공요금 감면부터 초등 입학준비금까지 한 번에 역산.">
@@ -541,7 +542,7 @@ footer{margin:34px 0 40px;text-align:center;font-size:11.5px;color:var(--muted);
       <div class="step-item"><b>수도요금 감면 신청</b><span>지역마다 창구가 다릅니다. 서울은 아리수 사이버고객센터, 대전·인천·부산은 상수도사업본부 홈페이지나 주민센터.</span></div>
       <div class="step-item"><b>K-패스 다자녀 정보 등록</b><span>카드만 발급하면 자동이 아닙니다. 앱 MY → 다자녀 정보에서 가족관계 증빙까지 등록해야 환급률이 올라갑니다.</span></div>
       <div class="step-item"><b>입학준비금은 해마다 1~2월에 공고 확인</b><span>서울은 2월 말 집중 신청, 인천은 자동 지급. 경기·부산은 시·군·구 공고를 직접 찾아야 합니다.</span></div>
-      <div class="step-item"><b>차를 산다면 등록 전에 감면 신청</b><span>2자녀 50%, 3자녀 100%. 차량등록사업소에서 감면신청서와 가족관계증명서를 함께 냅니다.</span></div>
+      <div class="step-item"><b>차를 산다면 등록 전에 감면 신청</b><span>2자녀 50%, 3자녀 100%(한도 있음). 차량등록사업소에서 감면신청서와 가족관계증명서를 함께 냅니다.</span></div>
     </div>
   </section>
 
@@ -805,21 +806,30 @@ function computeBenefit(s) {
   }
 
   /* --- 자동차 취득세 (조건부) --- */
-  if (children >= 2) cards.push({
-    id: 'car', group: 'cond', icon: '🚗',
-    title: '자동차 취득세 감면',
-    basis: children >= 3 ? '3자녀 이상 100%' : (children === 2 ? '2자녀 50%' : '대상 아님'),
-    amount: children >= 3 ? (car === 'large' ? 2000000 : 1400000) : (children === 2 ? (car === 'large' ? null : 700000) : 0),
-    amountText: (children === 2 && car === 'large') ? '취득세의 50%' : null,
-    per: children >= 3 || (children === 2 && car !== 'large') ? '까지' : '',
-    status: children >= 3 || children === 2 ? '차량 구입 시' : '대상 아님', statusType: 'check',
-    desc: children >= 3
-      ? (car === 'large' ? '7~10인승 승용·승합·1t 화물은 취득세 200만원까지 전액 면제됩니다.' : '6인승 이하 승용차는 취득세 140만원 한도로 전액 면제됩니다.')
-      : (children === 2 ? '2자녀는 취득세의 50%를 감면받습니다(6인승 이하 70만원 한도).' : '자녀 2명 이상이어야 합니다.'),
-    note: '2027년 12월 31일까지 취득·등록분. 3자녀가 7~10인승 차량을 사면 취득세 200만원 초과분은 85%만 감면. 등록 후 1년 안에 팔면 감면액을 토해내야 합니다.',
-    how: '차량 등록 시 시·군 차량등록사업소에서 감면신청서 + 가족관계증명서 제출',
-    link: 'https://www.gov.kr/portal/service/serviceInfo/131200000008', linkLabel: '정부24'
-  });
+  if (children >= 2) {
+    /* 차량 구입 계획에 따라 한도가 달라지므로, 합계와 섞이지 않게 '최대 감면 한도'로 보여 준다. */
+    var carCap = children >= 3 ? (car === 'large' ? 2000000 : 1400000) : (car === 'large' ? null : 700000);
+    var carBasis = (children >= 3 ? '3자녀 이상' : '2자녀') + (car === 'large' ? ' · 7~10인승' : ' · 6인승 이하');
+    cards.push({
+      id: 'car', group: 'cond', icon: '🚗',
+      title: '자동차 취득세 감면',
+      basis: carBasis,
+      amount: null,
+      amountText: carCap == null ? '취득세의 50%' : ('최대 ' + fmt(carCap) + '원<span class="per">감면 한도</span>'),
+      per: '',
+      status: '차량 구입 시', statusType: 'check',
+      desc: children >= 3
+        ? (car === 'large'
+            ? '7~10인승 승용·승합·1t 화물을 사면 취득세를 200만 원까지 면제받습니다. 실제 감면액은 차값에 따라 달라집니다.'
+            : '6인승 이하 승용차를 사면 취득세를 140만 원 한도로 면제받습니다. 실제 감면액은 차값에 따라 달라집니다.')
+        : (car === 'large'
+            ? '2자녀는 취득세의 50%를 감면받습니다(7~10인승은 한도 없이 50%).'
+            : '2자녀는 취득세의 50%를 감면받습니다(6인승 이하 70만 원 한도).'),
+      note: '차량을 살 때만 받는 감면이라 위 합계에는 넣지 않았습니다. 2027년 12월 31일까지 취득·등록분. 3자녀가 7~10인승 차량을 사면 취득세 200만 원 초과분은 85%만 감면. 등록 후 1년 안에 팔면 감면액을 토해내야 합니다.',
+      how: '차량 등록 시 시·군 차량등록사업소에서 감면신청서 + 가족관계증명서 제출',
+      link: 'https://www.gov.kr/portal/service/serviceInfo/131200000008', linkLabel: '정부24'
+    });
+  }
   else notEligible.push('자동차 취득세 감면 — 자녀 2명 이상이어야 합니다.');
 
   /* --- 특별공급 --- */
@@ -1087,8 +1097,8 @@ if (typeof document !== 'undefined') {
     return t === 'now' ? 'now' : t === 'soon' ? 'soon' : t === 'auto' ? 'auto' : 'check';
   }
 
-  function cardHTML(c) {
-    var cls = 'card' + (c.group === 'one' ? ' one' : '') + (c.group === 'info' ? ' info' : '') + (c.group === 'cond' ? ' cond' : '') + (c.id === 'gas' ? ' wide' : '');
+  function cardHTML(c, wideMap) {
+    var cls = 'card' + (c.group === 'one' ? ' one' : '') + (c.group === 'info' ? ' info' : '') + (c.group === 'cond' ? ' cond' : '') + ((wideMap && wideMap[c.id]) ? ' wide' : '');
     var amountHTML = '';
     if (c.amountText) {
       amountHTML = '<div class="amount zero" style="color:var(--ink);font-size:18px">' + c.amountText + '</div>';
@@ -1118,6 +1128,21 @@ if (typeof document !== 'undefined') {
 
   var lastModel = null;
 
+  /* 2단 그리드에서 옆칸이 비어 보이지 않도록 카드 폭을 맞춘다.
+     - 원래 전폭이던 카드가 홀수 칸 뒤에 오면 두 칸을 다 쓰지 않고 남은 칸을 채운다.
+     - 줄이 홀수로 끝나면 마지막 카드를 전폭으로 늘려 빈자리를 없앤다. */
+  function layoutWide(list) {
+    var wide = {}, col = 0;
+    list.forEach(function (c) {
+      var want = (c.id === 'gas' || c.id === 'district');
+      if (want && col === 1) want = false;
+      if (want) { wide[c.id] = true; col = 0; }
+      else { col = (col + 1) % 2; }
+    });
+    if (col === 1 && list.length) wide[list[list.length - 1].id] = true;
+    return wide;
+  }
+
   function render() {
     var m = computeBenefit(state);
     lastModel = m;
@@ -1139,9 +1164,10 @@ if (typeof document !== 'undefined') {
     var cond = m.cards.filter(function (c) { return c.group === 'cond'; });
     var info = m.cards.filter(function (c) { return c.group === 'info'; });
     var subHead = function (t) { return '<div class="subhead">' + t + '</div>'; };
-    list.innerHTML = main.map(cardHTML).join('') +
-      (cond.length ? subHead('조건이 맞을 때 — 합계에 넣지 않았어요') + cond.map(cardHTML).join('') : '') +
-      (info.length ? subHead('금액이 정해지지 않은 자격·기회') + info.map(cardHTML).join('') : '');
+    var mainWide = layoutWide(main), condWide = layoutWide(cond), infoWide = layoutWide(info);
+    list.innerHTML = main.map(function (c) { return cardHTML(c, mainWide); }).join('') +
+      (cond.length ? subHead('조건이 맞을 때 — 합계에 넣지 않았어요') + cond.map(function (c) { return cardHTML(c, condWide); }).join('') : '') +
+      (info.length ? subHead('금액이 정해지지 않은 자격·기회') + info.map(function (c) { return cardHTML(c, infoWide); }).join('') : '');
 
     var why = m.notEligible;
     $('#whyList').innerHTML = why.length

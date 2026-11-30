@@ -1,0 +1,1285 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>우리 집 숨은 다자녀·초등 입학 지원금 역산기 | 2026 기준</title>
+<meta name="description" content="사는 지역과 자녀 수만 넣으면 전기·가스·수도 감면, 아동수당, K-패스, 자동차 취득세, 초등 입학준비금까지 연간 얼마를 돌려받는지 바로 계산합니다. 2026년 12월 확인 기준.">
+<meta property="og:title" content="우리 집 숨은 다자녀·입학 지원금, 연 450만원이었습니다">
+<meta property="og:description" content="지역·자녀 수만 넣으면 끝. 다자녀 공공요금 감면부터 초등 입학준비금까지 한 번에 역산.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#0b3b2e">
+<style>
+:root{
+  --ink:#14201b;
+  --ink-2:#33443c;
+  --muted:#6b7d74;
+  --line:#e3e9e5;
+  --bg:#f5f7f5;
+  --card:#ffffff;
+  --brand:#0b6b4f;
+  --brand-dark:#083a2b;
+  --brand-soft:#e7f3ec;
+  --amber:#f0a72e;
+  --amber-soft:#fdf3e0;
+  --blue-soft:#eaf1fb;
+  --red:#c2413a;
+  --radius:18px;
+  --shadow:0 1px 2px rgba(20,32,27,.04), 0 8px 24px rgba(20,32,27,.06);
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0;
+  background:var(--bg);
+  color:var(--ink);
+  font-family:"Pretendard","Pretendard Variable",-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif;
+  line-height:1.55;
+  word-break:keep-all;
+  -webkit-font-smoothing:antialiased;
+}
+.num{font-variant-numeric:tabular-nums}
+a{color:var(--brand);text-decoration:none;border-bottom:1px solid rgba(11,107,79,.25)}
+a:hover{border-bottom-color:var(--brand)}
+button{font:inherit;color:inherit;cursor:pointer}
+.wrap{max-width:900px;margin:0 auto;padding:0 16px}
+
+/* ---------- hero ---------- */
+.hero{
+  background:
+    radial-gradient(1200px 420px at 85% -10%, rgba(240,167,46,.28), transparent 60%),
+    linear-gradient(160deg,#0b3b2e 0%,#0b6b4f 62%,#0e7d5b 100%);
+  color:#fff;
+  padding:22px 0 30px;
+  border-radius:0 0 28px 28px;
+}
+.hero .wrap{position:relative}
+.brandline{display:flex;align-items:center;justify-content:space-between;gap:12px;font-size:12.5px;letter-spacing:.02em}
+.brand{display:flex;align-items:center;gap:8px;font-weight:700;color:#fff}
+.brand .dot{width:9px;height:9px;border-radius:50%;background:#f0a72e;box-shadow:0 0 0 4px rgba(240,167,46,.25)}
+.asof{color:rgba(255,255,255,.72);font-weight:500}
+h1{
+  font-size:clamp(24px,5.2vw,34px);
+  line-height:1.28;
+  margin:18px 0 8px;
+  letter-spacing:-.02em;
+  font-weight:800;
+}
+h1 em{font-style:normal;color:#ffd98a}
+.lede{margin:0;color:rgba(255,255,255,.82);font-size:14.5px;max-width:34em}
+.hero-total{
+  margin-top:22px;
+  background:rgba(255,255,255,.09);
+  border:1px solid rgba(255,255,255,.16);
+  border-radius:20px;
+  padding:16px 18px 14px;
+  backdrop-filter:blur(6px);
+}
+.hero-total .cap{font-size:12.5px;color:rgba(255,255,255,.72);display:flex;align-items:center;gap:6px}
+.hero-total .cap b{color:#fff;font-weight:600}
+#heroAmount{
+  display:block;
+  font-size:clamp(30px,8.4vw,46px);
+  font-weight:850;
+  letter-spacing:-.03em;
+  line-height:1.12;
+  margin:2px 0 0;
+  font-variant-numeric:tabular-nums;
+}
+#heroAmount small{font-size:.42em;font-weight:600;color:rgba(255,255,255,.7);margin-left:4px}
+.hero-sub{
+  display:flex;flex-wrap:wrap;gap:8px 18px;
+  margin-top:10px;font-size:13px;color:rgba(255,255,255,.8);
+}
+.hero-sub b{color:#fff;font-weight:700;font-variant-numeric:tabular-nums}
+.hero-note{margin:10px 0 0;font-size:11.5px;color:rgba(255,255,255,.55)}
+
+/* ---------- panel ---------- */
+.panel{
+  background:var(--card);
+  border:1px solid var(--line);
+  border-radius:var(--radius);
+  box-shadow:var(--shadow);
+  padding:18px;
+  margin-top:-16px;
+  position:relative;
+}
+.panel h2,section h2{
+  font-size:17px;margin:0 0 14px;letter-spacing:-.01em;font-weight:800;
+  display:flex;align-items:center;gap:8px;
+}
+.panel h2 .step{
+  font-size:11px;font-weight:700;color:var(--brand);
+  background:var(--brand-soft);border-radius:6px;padding:2px 7px;letter-spacing:0;
+}
+.field{margin-bottom:16px}
+.field:last-child{margin-bottom:0}
+.field > label,.field > .flabel{
+  display:block;font-size:12.5px;font-weight:700;color:var(--ink-2);margin-bottom:7px;
+}
+.field .hint{font-weight:500;color:var(--muted);font-size:11.5px;margin-left:4px}
+.seg{display:flex;gap:6px;flex-wrap:wrap}
+.seg button{
+  border:1px solid var(--line);
+  background:#fff;
+  border-radius:11px;
+  padding:9px 13px;
+  font-size:13.5px;
+  font-weight:600;
+  color:var(--ink-2);
+  transition:.15s;
+  min-height:42px;
+}
+.seg button:hover{border-color:#bcd3c6;background:#fbfdfb}
+.seg button[aria-pressed="true"]{
+  background:var(--brand);border-color:var(--brand);color:#fff;
+  box-shadow:0 4px 12px rgba(11,107,79,.22);
+}
+.seg.compact button{padding:8px 0;min-width:52px;flex:1}
+select,input[type=number]{
+  width:100%;
+  border:1px solid var(--line);
+  background:#fff;
+  border-radius:11px;
+  padding:11px 12px;
+  font-size:14px;
+  color:var(--ink);
+  min-height:44px;
+  font-variant-numeric:tabular-nums;
+}
+select:focus,input:focus,button:focus-visible{outline:2px solid #7fc3a5;outline-offset:2px}
+.subfield{margin-top:8px}
+details.adv{
+  margin-top:6px;border-top:1px dashed var(--line);padding-top:12px;
+}
+details.adv summary{
+  cursor:pointer;font-size:12.5px;font-weight:700;color:var(--brand);
+  list-style:none;display:flex;align-items:center;gap:6px;
+}
+details.adv summary::-webkit-details-marker{display:none}
+details.adv summary::before{content:"＋";font-weight:700}
+details.adv[open] summary::before{content:"－"}
+.adv-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px}
+.adv-grid .field{margin:0}
+.adv-grid .full{grid-column:1/-1}
+.unit{position:relative}
+.unit input{padding-right:34px}
+.unit span{position:absolute;right:12px;top:50%;transform:translateY(-50%);font-size:12px;color:var(--muted)}
+
+/* ---------- results ---------- */
+section{margin-top:30px}
+.sec-head{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-bottom:12px}
+.sec-head h2{margin:0}
+.sec-head .meta{font-size:11.5px;color:var(--muted)}
+.totalbar{
+  display:grid;grid-template-columns:repeat(3,1fr);gap:10px;
+  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  padding:14px;box-shadow:var(--shadow);margin-bottom:14px;
+}
+.totalbar div{text-align:center}
+.totalbar .k{font-size:11.5px;color:var(--muted);display:block;margin-bottom:3px}
+.totalbar .v{font-size:16px;font-weight:800;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.totalbar .v.accent{color:var(--brand)}
+.cards{display:grid;grid-template-columns:1fr;gap:10px}
+.card{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  padding:15px 16px;box-shadow:var(--shadow);
+  border-left:4px solid var(--brand);
+}
+.card.one{border-left-color:var(--amber)}
+.card.info{border-left-color:#9aa8a1;box-shadow:none}
+.card.cond{border-left-color:#4f7cb8;background:#fcfdff}
+.subhead{grid-column:1/-1;margin:10px 0 -2px;font-size:12px;font-weight:800;color:var(--muted);letter-spacing:.01em}
+.card-top{display:flex;align-items:flex-start;gap:10px}
+.icon{
+  width:34px;height:34px;flex:0 0 34px;border-radius:11px;background:var(--brand-soft);
+  display:grid;place-items:center;font-size:17px;
+}
+.card.one .icon{background:var(--amber-soft)}
+.card.info .icon{background:#f0f2f1}
+.card-title{flex:1;min-width:0}
+.card-title h3{font-size:14.5px;margin:0;font-weight:750;letter-spacing:-.01em;line-height:1.35}
+.card-title .basis{font-size:12px;color:var(--muted);margin-top:1px}
+.chip{
+  display:inline-block;font-size:10.5px;font-weight:700;padding:3px 7px;border-radius:999px;
+  white-space:nowrap;letter-spacing:.01em;
+}
+.chip.now{background:var(--brand-soft);color:#0a6a4e}
+.chip.check{background:#fdf0d9;color:#8a5a06}
+.chip.soon{background:var(--blue-soft);color:#25528f}
+.chip.auto{background:#eef0f6;color:#3d4a67}
+.amount{
+  margin-top:10px;font-size:21px;font-weight:850;letter-spacing:-.03em;
+  font-variant-numeric:tabular-nums;display:flex;align-items:baseline;gap:6px;
+}
+.amount .per{font-size:12px;font-weight:600;color:var(--muted);letter-spacing:0}
+.amount.zero{color:var(--muted);font-size:15px;font-weight:700}
+.card p{margin:8px 0 0;font-size:12.5px;color:var(--ink-2)}
+.card .note{
+  margin-top:8px;font-size:11.5px;color:var(--muted);
+  background:#fafbfa;border-radius:9px;padding:8px 10px;line-height:1.5;
+}
+.card .how{
+  margin-top:8px;font-size:12px;color:var(--ink-2);
+  display:flex;gap:6px;align-items:flex-start;
+}
+.card .how::before{content:"↳";color:var(--muted);flex:0 0 auto}
+.empty{
+  background:var(--card);border:1px dashed #cfd8d3;border-radius:var(--radius);
+  padding:20px;text-align:center;color:var(--muted);font-size:13px;
+}
+.why{
+  margin-top:12px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px 14px;
+}
+.why summary{cursor:pointer;font-size:12.5px;font-weight:700;color:var(--ink-2);list-style:none}
+.why summary::-webkit-details-marker{display:none}
+.why summary::before{content:"▸ ";color:var(--muted)}
+.why[open] summary::before{content:"▾ "}
+.why ul{margin:10px 0 0;padding-left:18px;font-size:12.5px;color:var(--muted)}
+.why li{margin:4px 0}
+
+/* ---------- compare ---------- */
+.compare{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:16px;box-shadow:var(--shadow)}
+.barrow{display:grid;grid-template-columns:64px 1fr 96px;align-items:center;gap:10px;margin:9px 0;font-size:12.5px}
+.barrow .lab{color:var(--ink-2);font-weight:700}
+.bartrack{height:12px;background:#eef2ef;border-radius:999px;overflow:hidden}
+.barfill{height:100%;border-radius:999px;background:linear-gradient(90deg,#0b6b4f,#41a37a);transition:width .35s}
+.barfill.dim{background:linear-gradient(90deg,#9fbfae,#c3d6c9)}
+.barval{text-align:right;font-weight:800;font-variant-numeric:tabular-nums;font-size:12.5px}
+.compare p{margin:10px 0 0;font-size:11.5px;color:var(--muted)}
+
+/* ---------- table ---------- */
+.tablewrap{overflow-x:auto;border:1px solid var(--line);border-radius:var(--radius);background:#fff;box-shadow:var(--shadow)}
+table{border-collapse:collapse;width:100%;font-size:12.5px;min-width:520px}
+th,td{padding:11px 12px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
+th{background:#f8faf8;font-size:11.5px;color:var(--muted);font-weight:700;white-space:nowrap}
+tr:last-child td{border-bottom:0}
+td b{font-weight:750}
+.tag{font-size:10.5px;font-weight:700;padding:2px 6px;border-radius:6px;background:#f1f4f2;color:#5b6b63;white-space:nowrap}
+.tag.warn{background:#fdf0d9;color:#8a5a06}
+
+/* ---------- checklist ---------- */
+.steps{counter-reset:s;display:grid;gap:8px}
+.step-item{
+  counter-increment:s;background:#fff;border:1px solid var(--line);border-radius:14px;
+  padding:12px 14px 12px 46px;position:relative;font-size:13px;box-shadow:var(--shadow);
+}
+.step-item::before{
+  content:counter(s);position:absolute;left:13px;top:12px;
+  width:22px;height:22px;border-radius:50%;background:var(--brand);color:#fff;
+  font-size:11.5px;font-weight:800;display:grid;place-items:center;
+}
+.step-item b{display:block;font-size:13.5px;margin-bottom:1px}
+.step-item span{color:var(--muted);font-size:12px}
+
+/* ---------- sources ---------- */
+.sources{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:16px;box-shadow:var(--shadow)}
+.sources ol{margin:0;padding-left:18px;font-size:12px;color:var(--ink-2)}
+.sources li{margin:6px 0}
+.sources .fine{margin:12px 0 0;font-size:11.5px;color:var(--muted);border-top:1px dashed var(--line);padding-top:10px}
+
+/* ---------- footer ---------- */
+footer{margin:34px 0 40px;text-align:center;font-size:11.5px;color:var(--muted);line-height:1.7}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.btn{
+  border:1px solid var(--line);background:#fff;border-radius:12px;padding:10px 14px;
+  font-size:13px;font-weight:700;color:var(--ink-2);
+}
+.btn.primary{background:var(--brand);border-color:var(--brand);color:#fff}
+.btn:active{transform:translateY(1px)}
+.adslot:empty{display:none}
+.adslot{margin:22px 0;min-height:90px;border:1px dashed #dbe3de;border-radius:14px;background:#fbfcfb;display:grid;place-items:center;color:#a9b5ae;font-size:11px}
+.toast{
+  position:fixed;left:50%;bottom:24px;transform:translate(-50%,20px);
+  background:#14201b;color:#fff;padding:10px 16px;border-radius:999px;font-size:12.5px;
+  opacity:0;pointer-events:none;transition:.25s;z-index:50;
+}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+
+@media (min-width:720px){
+  .cards{grid-template-columns:1fr 1fr}
+  .card.wide{grid-column:1/-1}
+  .hero{padding:26px 0 38px}
+  .panel{padding:22px}
+}
+@media (max-width:430px){
+  .adv-grid{grid-template-columns:1fr}
+  .totalbar .v{font-size:14px}
+  .totalbar{padding:12px 8px;gap:4px}
+  .card{padding:14px}
+  .hero-sub{gap:6px 12px;font-size:12.5px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+@media print{
+  .hero{background:#fff;color:#000;border-radius:0}
+  .panel,.actions,footer,.why,.compare{display:none}
+  .card{break-inside:avoid;box-shadow:none}
+  body{background:#fff}
+}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="brandline">
+      <div class="brand"><span class="dot"></span> 지원금 역산기 <span style="opacity:.5;font-weight:500">by 육아하는 개발자</span></div>
+      <span class="asof">2026.12.01 확인</span>
+    </div>
+    <h1>우리 집 <em>숨은 다자녀·입학 지원금</em><br>연간 얼마인지 3초 만에</h1>
+    <p class="lede">지역과 자녀 수만 고르세요. 전기·가스·수도 감면부터 아동수당, K-패스, 자동차 취득세, 초등 입학준비금까지 한 번에 계산합니다.</p>
+
+    <div class="hero-total" aria-live="polite">
+      <span class="cap">지금 설정 기준 <b>1년차 예상 혜택</b></span>
+      <strong id="heroAmount">0원</strong>
+      <div class="hero-sub">
+        <span>매년 반복 <b id="heroAnnual">0원</b></span>
+        <span>입학 등 1회성 <b id="heroOnce">0원</b></span>
+        <span id="heroCase">—</span>
+      </div>
+      <p class="hero-note">2026년 12월 1일 확인된 공식 자료 기준 · 2027학년도 금액은 각 기관 공고로 확정됩니다</p>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section class="panel" aria-labelledby="inputTitle">
+    <h2 id="inputTitle"><span class="step">입력</span> 우리 집 조건</h2>
+
+    <div class="field">
+      <span class="flabel">사는 곳</span>
+      <div class="seg" id="regionSeg" role="group" aria-label="거주 지역">
+        <button type="button" data-region="seoul">서울</button>
+        <button type="button" data-region="gyeonggi">경기</button>
+        <button type="button" data-region="incheon">인천</button>
+        <button type="button" data-region="daejeon">대전</button>
+        <button type="button" data-region="sejong">세종</button>
+        <button type="button" data-region="busan">부산</button>
+        <button type="button" data-region="other">그 외</button>
+      </div>
+      <div class="subfield" id="ggWrap" hidden>
+        <select id="ggCity" aria-label="경기 시·군 선택">
+          <option value="">시·군을 선택하세요 (입학준비금 확인용)</option>
+          <option value="seongnam">성남시 · 20만원</option>
+          <option value="suwon">수원시 · 10만원</option>
+          <option value="yongin">용인시 · 10만원</option>
+          <option value="bucheon">부천시 · 10만원</option>
+          <option value="siheung">시흥시 · 10만원</option>
+          <option value="hanam">하남시 · 10만원</option>
+          <option value="gwangmyeong">광명시 · 10만원</option>
+          <option value="guri">구리시 · 10만원</option>
+          <option value="gunpo">군포시 · 10만원</option>
+          <option value="osan">오산시 · 10만원</option>
+          <option value="uiwang">의왕시 · 10만원</option>
+          <option value="paju">파주시 · 10만원</option>
+          <option value="ansan">안산시 · 10만원</option>
+          <option value="namyangju">남양주시 · 10만원</option>
+          <option value="yangju">양주시 · 20만원</option>
+          <option value="other">그 외 시·군 (확인 필요)</option>
+        </select>
+      </div>
+      <div class="subfield" id="busanWrap" hidden>
+        <select id="busanGu" aria-label="부산 구·군 선택">
+          <option value="">구·군을 선택하세요 (입학지원금 확인용)</option>
+          <option value="namgu">남구 · 30만원</option>
+          <option value="busanjin">부산진구 · 30만원</option>
+          <option value="seogu">서구 · 20만원</option>
+          <option value="geumjeong">금정구 · 20만원</option>
+          <option value="donggu">동구 · 20만원</option>
+          <option value="dongnae">동래구 · 20만원</option>
+          <option value="junggu">중구 · 20만원</option>
+          <option value="gijang">기장군 · 10만원</option>
+          <option value="other">그 외 구·군 (확인 필요)</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="field">
+      <span class="flabel">자녀 수 <span class="hint">주민등록상 함께 사는 18세 이하 자녀</span></span>
+      <div class="seg compact" id="childSeg" role="group" aria-label="자녀 수">
+        <button type="button" data-children="1">1명</button>
+        <button type="button" data-children="2">2명</button>
+        <button type="button" data-children="3">3명</button>
+        <button type="button" data-children="4">4명 이상</button>
+      </div>
+    </div>
+
+    <div class="field">
+      <span class="flabel">첫째 초등 입학 <span class="hint">입학준비금 계산</span></span>
+      <div class="seg" id="entrySeg" role="group" aria-label="첫째 초등 입학 시점">
+        <button type="button" data-entry="2027">2027년 3월 예정</button>
+        <button type="button" data-entry="now">이미 초등학생</button>
+        <button type="button" data-entry="none">아직 아님</button>
+      </div>
+    </div>
+
+    <div class="field">
+      <span class="flabel">9세 이상 자녀 <span class="hint">아동수당·자녀세액공제 계산</span></span>
+      <div class="seg compact" id="ageSeg" role="group" aria-label="9세 이상 자녀 수">
+        <button type="button" data-age="0">0명</button>
+        <button type="button" data-age="1">1명</button>
+        <button type="button" data-age="2">2명</button>
+        <button type="button" data-age="3">3명 이상</button>
+      </div>
+    </div>
+
+    <details class="adv">
+      <summary>고급 입력 — 요금·교통비·차량 (기본값으로도 충분해요)</summary>
+      <div class="adv-grid">
+        <div class="field">
+          <label for="billE">월 전기요금</label>
+          <div class="unit"><input id="billE" type="number" inputmode="numeric" step="1000" min="0" value="60000"><span>원</span></div>
+        </div>
+        <div class="field">
+          <label for="billG">월 도시가스 요금(연평균)</label>
+          <div class="unit"><input id="billG" type="number" inputmode="numeric" step="1000" min="0" value="55000"><span>원</span></div>
+        </div>
+        <div class="field">
+          <label for="billW">월 수도요금 합계</label>
+          <div class="unit"><input id="billW" type="number" inputmode="numeric" step="1000" min="0" value="20000"><span>원</span></div>
+        </div>
+        <div class="field">
+          <label for="billS">그중 하수도분 <span class="hint">서울·인천</span></label>
+          <div class="unit"><input id="billS" type="number" inputmode="numeric" step="1000" min="0" value="8000"><span>원</span></div>
+        </div>
+        <div class="field">
+          <label for="transit">월 대중교통비(부모 1인)</label>
+          <div class="unit"><input id="transit" type="number" inputmode="numeric" step="5000" min="0" value="60000"><span>원</span></div>
+        </div>
+        <div class="field">
+          <label for="heat">난방 방식</label>
+          <select id="heat">
+            <option value="gas">도시가스 (취사+난방)</option>
+            <option value="cook">도시가스 (취사만)</option>
+            <option value="district">지역난방</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="car">차량 구입 계획</label>
+          <select id="car">
+            <option value="none">없음</option>
+            <option value="small">6인승 이하 승용차</option>
+            <option value="large">7~10인승 승용·승합·1t 화물</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="adult">함께 사는 성인 <span class="hint">조부모 등</span></label>
+          <select id="adult">
+            <option value="0">없음 (부부+자녀)</option>
+            <option value="1">1명 이상</option>
+          </select>
+        </div>
+      </div>
+    </details>
+  </section>
+
+  <!-- [수익화 슬롯 1] 애드센스 승인 후 이 div 안에 광고 코드를 넣으세요. 비어 있으면 화면에 보이지 않습니다. -->
+  <div class="adslot" data-slot="input-bottom"></div>
+
+  <section id="results" aria-live="polite">
+    <div class="sec-head">
+      <h2>받을 수 있는 혜택</h2>
+      <span class="meta" id="resultMeta">—</span>
+    </div>
+    <div class="totalbar">
+      <div><span class="k">매년 반복</span><span class="v accent" id="sumAnnual">0원</span></div>
+      <div><span class="k">1회성</span><span class="v" id="sumOnce">0원</span></div>
+      <div><span class="k">1년차 합계</span><span class="v" id="sumYear">0원</span></div>
+    </div>
+    <div class="cards" id="cardList"></div>
+    <details class="why" id="whyBox">
+      <summary>대상이 아닌 항목과 이유 보기</summary>
+      <ul id="whyList"></ul>
+    </details>
+    <div class="actions">
+      <button class="btn primary" id="shareBtn" type="button">결과 복사해서 공유하기</button>
+      <button class="btn" id="printBtn" type="button">인쇄 · PDF 저장</button>
+      <button class="btn" id="resetBtn" type="button">초기화</button>
+    </div>
+  </section>
+
+  <section id="compare">
+    <div class="sec-head">
+      <h2>자녀 수만 바꿔도 이만큼 차이</h2>
+      <span class="meta">1년차 합계 기준</span>
+    </div>
+    <div class="compare" id="compareBox"></div>
+  </section>
+
+  <!-- [수익화 슬롯 2] 결과 아래 · 스크롤 중반 광고 위치 -->
+  <div class="adslot" data-slot="mid"></div>
+
+  <section id="table">
+    <div class="sec-head">
+      <h2>지역별 초등 입학준비금 (2026년 기준)</h2>
+      <span class="meta">2027년은 공고 후 확정</span>
+    </div>
+    <div class="tablewrap">
+      <table>
+        <thead>
+          <tr><th>지역</th><th>초등 1학년 지원금</th><th>지급 방식</th><th>비고</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><b>서울</b></td><td>20만원</td><td>제로페이 포인트</td><td>서울 소재 학교, 2월 말 신청</td></tr>
+          <tr><td><b>인천</b></td><td>20만원</td><td>계좌 입금</td><td>신청 없이 자동 지급</td></tr>
+          <tr><td><b>경기</b></td><td>10만~20만원</td><td>지역화폐</td><td>시·군별. 성남·양주 20만, 수원·용인·부천 등 10만, 미시행도 있음</td></tr>
+          <tr><td><b>대전</b></td><td>보편 지원 없음</td><td>—</td><td>2027년부터 대전에듀카드(입학지원금) 도입 예정, 금액 미정</td></tr>
+          <tr><td><b>세종</b></td><td>셋째 이상 20만원</td><td>여민전</td><td>둘째까지는 해당 없음</td></tr>
+          <tr><td><b>부산</b></td><td>10만~30만원</td><td>동백전 등</td><td>구·군별. 남구·부산진구 30만, 서구·금정·동구·동래·중구 20만, 기장 10만</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p style="font-size:11.5px;color:var(--muted);margin:8px 2px 0">2026학년도 지급액 기준입니다. 2027학년도 금액·신청 기간은 2027년 1~3월 각 교육청·지자체 공고로 확정되니, 2027년 1월부터 ‘지역명 + 입학준비금’으로 검색해 확인하세요.</p>
+  </section>
+
+  <section id="checklist">
+    <div class="sec-head"><h2>신청 순서 (놓치면 그냥 사라지는 돈)</h2></div>
+    <div class="steps">
+      <div class="step-item"><b>한전에 전기 할인 신청</b><span>한전ON 또는 123 전화. 자녀 3명 이상이면 30%, 5인 가구면 자녀 2명도 가능. 아파트는 관리사무소에도 알리기.</span></div>
+      <div class="step-item"><b>도시가스사에 다자녀 감면 신청</b><span>관할 도시가스사 고객센터·주민센터. 다자녀는 매년 자격 서류를 다시 내야 유지됩니다.</span></div>
+      <div class="step-item"><b>수도요금 감면 신청</b><span>지역마다 창구가 다릅니다. 서울은 아리수 사이버고객센터, 대전·인천·부산은 상수도사업본부 홈페이지나 주민센터.</span></div>
+      <div class="step-item"><b>K-패스 다자녀 정보 등록</b><span>카드만 발급하면 자동이 아닙니다. 앱 MY → 다자녀 정보에서 가족관계 증빙까지 등록해야 환급률이 올라갑니다.</span></div>
+      <div class="step-item"><b>입학준비금은 해마다 1~2월에 공고 확인</b><span>서울은 2월 말 집중 신청, 인천은 자동 지급. 경기·부산은 시·군·구 공고를 직접 찾아야 합니다.</span></div>
+      <div class="step-item"><b>차를 산다면 등록 전에 감면 신청</b><span>2자녀 50%, 3자녀 100%. 차량등록사업소에서 감면신청서와 가족관계증명서를 함께 냅니다.</span></div>
+    </div>
+  </section>
+
+  <section id="sources">
+    <div class="sec-head"><h2>출처</h2><span class="meta">2026.12.01 확인</span></div>
+    <div class="sources">
+      <ol>
+        <li>한국전력 복지할인(다자녀·대가족·출산가구) — <a href="https://online.kepco.co.kr" target="_blank" rel="noopener">한전ON</a> · <a href="https://www.gov.kr" target="_blank" rel="noopener">정부24 요금감면</a></li>
+        <li>도시가스요금 경감지원금액 한도 고시(산업통상부 제2025-24호, 2025.12.1~2026.11.30) — <a href="https://www.law.go.kr/LSW/admRulInfoR.do?admRulSeq=2100000268902" target="_blank" rel="noopener">국가법령정보센터</a></li>
+        <li>아동수당(2026년 9세 미만, 비수도권 추가지급) — <a href="https://www.mohw.go.kr/menu.es?mid=a10711030100" target="_blank" rel="noopener">보건복지부</a></li>
+        <li>자녀세액공제(2026년 귀속) — <a href="https://www.nts.go.kr" target="_blank" rel="noopener">국세청</a></li>
+        <li>K-패스 다자녀 환급(2자녀 30%·3자녀 50%) — <a href="https://korea-pass.kr" target="_blank" rel="noopener">K-패스</a></li>
+        <li>다자녀 가구 자동차 취득세 감면(2027.12.31까지) — <a href="https://www.gov.kr/portal/service/serviceInfo/131200000008" target="_blank" rel="noopener">정부24</a> · 지방세특례제한법 제22조의2</li>
+        <li>서울 하수도 사용료 30% 감면(2026년 3월 납기분부터 2자녀) — <a href="https://i121.seoul.go.kr" target="_blank" rel="noopener">아리수 사이버고객센터</a></li>
+        <li>대전 상수도 다자녀 감면(3자녀 30%·2자녀 10%) — <a href="https://www.waterworks.daejeon.kr" target="_blank" rel="noopener">대전시 상수도사업본부</a></li>
+        <li>인천 하수도 다자녀 감면(3자녀 20%·2자녀 10%) — <a href="https://minwon.waterworksh.incheon.kr" target="_blank" rel="noopener">인천 상수도 사이버민원센터</a></li>
+        <li>부산 상수도 다자녀 감면(3자녀, 월 10㎥ 상당) — <a href="https://www.busan.go.kr/water" target="_blank" rel="noopener">부산 상수도사업본부</a></li>
+        <li>서울 초·중·고 입학준비금(초 20만원) — <a href="https://news.seoul.go.kr/welfare/archives/528075" target="_blank" rel="noopener">서울특별시</a> · <a href="https://www.sen.go.kr" target="_blank" rel="noopener">서울시교육청</a></li>
+        <li>인천 첫 학교 입학준비금(20만원, 자동 지급) — <a href="https://www.ice.go.kr" target="_blank" rel="noopener">인천광역시교육청</a></li>
+        <li>대전에듀카드(2027년 도입 예정) — <a href="https://www.dje.go.kr" target="_blank" rel="noopener">대전광역시교육청</a> · 2026.10.7 기자회견 보도</li>
+        <li>세종 다자녀 가정 입학지원금(셋째 이상 20만원) — <a href="https://www.sejong.go.kr" target="_blank" rel="noopener">세종특별자치시</a></li>
+        <li>부산 구·군별 입학지원금 — 각 구청 공고(예: <a href="https://www.bsseogu.go.kr" target="_blank" rel="noopener">부산 서구</a>)</li>
+        <li>다자녀가구 주택 특별공급 — <a href="https://www.applyhome.co.kr" target="_blank" rel="noopener">청약홈</a> · 주택공급에 관한 규칙 제40조</li>
+        <li>서울 다둥이행복카드 — <a href="https://news.seoul.go.kr/welfare/archives/100261" target="_blank" rel="noopener">서울특별시</a></li>
+        <li>대전 꿈나무사랑카드 — <a href="https://www.daejeon.go.kr" target="_blank" rel="noopener">대전광역시</a></li>
+      </ol>
+      <p class="fine">이 계산기는 2026년 12월 1일에 확인한 공개 자료를 바탕으로 한 참고용 도구입니다. 실제 수급 여부와 금액은 신청 시점의 각 기관 자격 심사와 공고가 우선합니다. 요금·교통비는 입력한 값(기본값은 5인 가구 평균 수준의 가정)을 기준으로 한 추정입니다.</p>
+    </div>
+  </section>
+
+  <footer>
+    <div>© 2026 지원금 역산기 · 육아하는 개발자</div>
+    <div>2026년 12월 1일 자료 기준 · 정부·지자체 공식 자료만 반영</div>
+  </footer>
+</main>
+
+<div class="toast" id="toast">복사했어요. 붙여넣기만 하면 됩니다.</div>
+
+<script>
+/* =========================================================
+   1. 데이터 (2026-12-01 확인)
+   ========================================================= */
+var DATA = {
+  entry: {
+    seoul: { amount: 200000, name: '서울 초·중·고 입학준비금', pay: '제로페이 포인트', how: '제로페이 앱 마이데이터에서 신청(2026년 2월 말 집중 접수)', link: 'https://news.seoul.go.kr/welfare/archives/528075', linkLabel: '서울시 안내',
+      note: '2026학년도 기준. 서울 소재 초등학교 1학년이 대상(주소지 기준 아님). 2027학년도 신청은 2027년 1~2월 공고 확인.' },
+    incheon: { amount: 200000, name: '인천 첫 학교 입학준비금', pay: '학부모 계좌 입금', how: '별도 신청 없이 학교 등록 계좌로 3월 말 입금', link: 'https://www.ice.go.kr', linkLabel: '인천시교육청',
+      note: '2026학년도 기준(3월 6일 학적). 계좌 미등록 시에만 학교에 통장 사본 제출.' },
+    daejeon: { amount: 0, name: '대전 입학준비금', pay: '—', status: '2027 예정', how: '대전시교육청 공지 확인', link: 'https://www.dje.go.kr', linkLabel: '대전시교육청',
+      note: '2026학년도 기준 대전은 보편 입학준비금이 확인되지 않습니다. 교육청이 2027년부터 신입생 입학지원금(대전에듀카드)을 단계 시행할 예정이며 금액은 아직 미정입니다.' },
+    sejong: { amount: 200000, name: '세종 다자녀 가정 입학지원금', pay: '여민전', how: '주민센터 방문 또는 보조금24 온라인 신청', link: 'https://www.sejong.go.kr', linkLabel: '세종시 안내',
+      note: '초등 1학년에 입학하는 셋째 이상 자녀만 해당(둘째까지는 0원). 2026년 신청은 6월 30일 마감.' },
+    busan: { amount: null, name: '부산 구·군 입학지원금', pay: '동백전 등', how: '구청 홈페이지 또는 주민센터 방문', link: 'https://www.busan.go.kr', linkLabel: '부산시',
+      note: '구·군마다 금액이 다릅니다(10만~30만원). 위에서 사는 구·군을 고르면 반영됩니다.' },
+    gyeonggi: { amount: null, name: '경기 시·군 입학준비금', pay: '지역화폐', how: '정부24 혜택알리미 또는 시·군 홈페이지 신청', link: 'https://www.gov.kr', linkLabel: '정부24',
+      note: '경기도 공통 사업이 아닙니다. 시·군별 10만~20만원, 미시행 지역도 있습니다. 위에서 시·군을 고르세요.' },
+    other: { amount: 0, name: '지역 입학준비금', pay: '—', status: '확인 필요', how: '주소지 시·군·구청에 문의', link: 'https://www.gov.kr', linkLabel: '정부24',
+      note: '이 계산기는 서울·경기·인천·대전·세종·부산만 확인했습니다. 다른 지역은 시·군·구 공고를 확인하세요.' }
+  },
+  gg: {
+    seongnam: { name: '성남시', amount: 200000 }, suwon: { name: '수원시', amount: 100000 },
+    yongin: { name: '용인시', amount: 100000 }, bucheon: { name: '부천시', amount: 100000 },
+    siheung: { name: '시흥시', amount: 100000 }, hanam: { name: '하남시', amount: 100000 },
+    gwangmyeong: { name: '광명시', amount: 100000 }, guri: { name: '구리시', amount: 100000 },
+    gunpo: { name: '군포시', amount: 100000 }, osan: { name: '오산시', amount: 100000 },
+    uiwang: { name: '의왕시', amount: 100000 }, paju: { name: '파주시', amount: 100000 },
+    ansan: { name: '안산시', amount: 100000 }, namyangju: { name: '남양주시', amount: 100000 },
+    yangju: { name: '양주시', amount: 200000 }
+  },
+  busanGu: {
+    namgu: { name: '남구', amount: 300000 }, busanjin: { name: '부산진구', amount: 300000 },
+    seogu: { name: '서구', amount: 200000 }, geumjeong: { name: '금정구', amount: 200000 },
+    donggu: { name: '동구', amount: 200000 }, dongnae: { name: '동래구', amount: 200000 },
+    junggu: { name: '중구', amount: 200000 }, gijang: { name: '기장군', amount: 100000 }
+  },
+  regionName: { seoul: '서울', gyeonggi: '경기', incheon: '인천', daejeon: '대전', sejong: '세종', busan: '부산', other: '그 외 지역' },
+  // 비수도권 아동수당 +5,000원
+  nonMetro: { daejeon: 1, sejong: 1, busan: 1, other: 1 }
+};
+
+/* =========================================================
+   2. 계산 엔진 (DOM 없이도 동작)
+   ========================================================= */
+function computeBenefit(s) {
+  var children = Math.max(1, Math.min(4, Number(s.children) || 1));
+  var age9 = Math.max(0, Math.min(children, Number(s.age9) || 0));
+  var adults = 2 + (Number(s.adult) ? 1 : 0);
+  var household = adults + children;
+  var region = s.region || 'daejeon';
+  var billE = Math.max(0, Number(s.billE) || 0);
+  var billG = Math.max(0, Number(s.billG) || 0);
+  var billW = Math.max(0, Number(s.billW) || 0);
+  var billS = Math.max(0, Number(s.billS) || 0);
+  var transit = Math.max(0, Number(s.transit) || 0);
+  var heat = s.heat || 'gas';
+  var car = s.car || 'none';
+  var entryWhen = s.entry || '2027';
+
+  var cards = [];
+  var notEligible = [];
+
+  /* --- 전기 --- */
+  var electricEligible = children >= 3 || household >= 5;
+  if (electricEligible) {
+    var eMonthly = Math.min(billE * 0.3, 16000);
+    cards.push({
+      id: 'electric', group: 'annual', icon: '⚡',
+      title: '전기요금 30% 감면',
+      basis: children >= 3 ? '자녀 3명 이상' : '가구원 5명 이상(대가족)',
+      amount: Math.round(eMonthly * 12), per: '/년',
+      status: '신청 필요', statusType: 'now',
+      desc: '매달 전기요금의 30%, 최대 16,000원까지 깎입니다.',
+      note: '주택용 요금 기준. 5인 이상 가구라면 자녀가 2명이어도 대가족 할인 대상입니다. 출산가구(3년 미만 영아) 할인과 중복 적용되지 않습니다.',
+      how: '한전ON(online.kepco.co.kr) → 복지할인 신청 · 고객센터 123 · 아파트는 관리사무소',
+      link: 'https://online.kepco.co.kr', linkLabel: '한전ON'
+    });
+  } else {
+    notEligible.push('전기요금 감면 — 자녀 3명 이상이거나 가구원 5명 이상이어야 합니다(현재 ' + household + '인 가구).');
+  }
+
+  /* --- 도시가스 / 지역난방 --- */
+  if (children >= 3) {
+    if (heat === 'district') {
+      cards.push({
+        id: 'district', group: 'annual', icon: '🌡️',
+        title: '지역난방비 감면',
+        basis: '자녀 3명 이상',
+        amount: 4000 * 12, per: '/년',
+        status: '신청 필요', statusType: 'now',
+        desc: '지역난방 요금이 매달 4,000원씩 경감됩니다.',
+        note: '한국지역난방공사 공급 지역만 해당. 관리비에 포함돼 있으면 관리사무소에 신청 방법을 확인하세요.',
+        how: '한국지역난방공사 또는 아파트 관리사무소',
+        link: 'https://www.kdhc.co.kr', linkLabel: '지역난방공사'
+      });
+    } else {
+      var gasAmount = heat === 'cook' ? 420 * 12 : (18000 * 4 + 2470 * 8);
+      if (billG <= 0) gasAmount = 0;
+      cards.push({
+        id: 'gas', group: 'annual', icon: '🔥',
+        title: '도시가스 요금 감면',
+        basis: '자녀 3명 이상',
+        amount: gasAmount, per: '/년',
+        status: '신청 필요', statusType: 'now',
+        desc: heat === 'cook'
+          ? '취사용 도시가스가 매달 420원 경감됩니다.'
+          : '동절기(12~3월) 월 18,000원, 그 외 월 2,470원이 경감됩니다.',
+        note: '2025.12.1~2026.11.30 고시 금액입니다. 2026년 12월부터 적용될 금액은 새 고시로 다시 확인해야 합니다. 다자녀는 매년 자격 서류를 갱신해야 유지됩니다.',
+        how: '관할 도시가스사 고객센터 또는 주민센터(신청서·등본)',
+        link: 'https://www.gov.kr', linkLabel: '정부24 요금감면'
+      });
+    }
+  } else {
+    notEligible.push('도시가스·지역난방 감면 — 자녀 3명 이상이어야 합니다.');
+  }
+
+  /* --- 수도 --- */
+  var water = waterRule(region, s.gg, s.busanGu, children, billW, billS);
+  if (water && water.monthly > 0) {
+    cards.push({
+      id: 'water', group: 'annual', icon: '💧',
+      title: water.title, basis: water.basis,
+      amount: Math.round(Math.min(water.monthly, billW) * 12), per: '/년',
+      status: '신청 필요', statusType: 'now',
+      desc: water.desc,
+      note: water.note,
+      how: water.how, link: water.link, linkLabel: water.linkLabel
+    });
+  } else {
+    notEligible.push('수도요금 감면 — ' + (water && water.reason ? water.reason : '지역 조례 확인이 필요합니다.'));
+  }
+
+  /* --- 아동수당 --- */
+  var under9 = children - age9;
+  if (under9 > 0) {
+    var perChild = 100000;
+    if (region === 'busan') {
+      perChild = (s.busanGu === 'donggu' || s.busanGu === 'seogu') ? 110000 : 105000;
+    } else if (DATA.nonMetro[region]) {
+      perChild = 105000;
+    }
+    cards.push({
+      id: 'allowance', group: 'annual', icon: '👶',
+      title: '아동수당',
+      basis: '9세 미만 자녀 ' + under9 + '명',
+      amount: perChild * under9 * 12, per: '/년',
+      status: '신청 필요', statusType: 'now',
+      desc: '자녀 1명당 월 ' + fmt(perChild) + '원, 1년이면 ' + fmt(perChild * under9 * 12) + '원입니다.',
+      note: '2026년 기준 9세 미만. 수도권 10만원, 비수도권 10만 5,000원(대전·세종·부산 등), 인구감소지역은 11만~12만원(부산 동구·서구는 11만원). 2027년부터는 10세 미만으로 넓어집니다.',
+      how: '복지로 또는 주민센터(출생신고 때 행복출산 원스톱으로 신청 가능)',
+      link: 'https://www.bokjiro.go.kr', linkLabel: '복지로'
+    });
+  }
+
+  /* --- 자녀세액공제 --- */
+  var taxTable = [0, 250000, 550000, 950000, 1350000];
+  var taxAmount = taxTable[Math.min(age9, 4)];
+  if (taxAmount > 0) {
+    cards.push({
+      id: 'tax', group: 'annual', icon: '🧾',
+      title: '자녀세액공제',
+      basis: '9세 이상 자녀 ' + age9 + '명',
+      amount: taxAmount, per: '/년',
+      status: '연말정산 자동', statusType: 'auto',
+      desc: '연말정산에서 세금 ' + fmt(taxAmount) + '원이 줄어듭니다.',
+      note: '2026년 귀속 기준 1명 25만·2명 55만·3명 95만원. 낼 세금이 있어야 실제로 돌려받습니다.',
+      how: '연말정산 때 인적공제 대상 자녀로 자동 반영',
+      link: 'https://www.nts.go.kr', linkLabel: '국세청'
+    });
+  } else if (under9 > 0) {
+    notEligible.push('자녀세액공제 — 9세 이상 자녀가 있어야 합니다. 첫째가 9세가 되는 해부터 1명 25만원이 적용됩니다.');
+  }
+
+  /* --- K-패스 --- */
+  if (children >= 2) {
+    var rate = children >= 3 ? 0.5 : 0.3;
+    cards.push({
+      id: 'kpass', group: 'annual', icon: '🚌',
+      title: 'K-패스 다자녀 환급',
+      basis: children >= 3 ? '3자녀 이상 50%' : '2자녀 30%',
+      amount: Math.round(transit * 12 * rate), per: '/년',
+      status: '신청 필요', statusType: 'now',
+      desc: '월 교통비 ' + fmt(transit) + '원이면 매달 ' + fmt(Math.round(transit * rate)) + '원이 돌아옵니다.',
+      note: '월 15회 이상 대중교통 이용 시, 부모 1인 기준. 카드 발급만으로는 안 되고 앱에서 다자녀 정보를 등록해야 합니다. 청년(만 19~34세) 30%와 겹치면 유리한 쪽이 적용됩니다.',
+      how: 'K-패스 앱 MY → 다자녀 정보 등록(가족관계증명서)',
+      link: 'https://korea-pass.kr', linkLabel: 'K-패스'
+    });
+  } else {
+    notEligible.push('K-패스 다자녀 환급 — 자녀 2명 이상이어야 합니다.');
+  }
+
+  /* --- 입학준비금 --- */
+  if (entryWhen !== 'none') {
+    var e = entryRule(region, s.gg, s.busanGu, children);
+    if (entryWhen === 'now' && e.amount > 0) {
+      e.note += ' 2026년 입학생은 신청 기간이 이미 끝났을 수 있으니, 미신청이라면 교육청·지자체에 문의하세요.';
+    }
+    cards.push({
+      id: 'entry', group: 'one', icon: '🎒',
+      title: e.name, basis: e.basis,
+      amount: e.amount, per: '1회',
+      status: e.status, statusType: e.statusType,
+      desc: e.desc,
+      note: e.note,
+      how: e.how, link: e.link, linkLabel: e.linkLabel
+    });
+  }
+
+  /* --- 셋째 이상 자치구 추가 --- */
+  if (children >= 3 && region === 'seoul') {
+    cards.push({
+      id: 'dist', group: 'info', icon: '🎁',
+      title: '자치구 다자녀 입학축하금',
+      basis: '셋째 이상 · 구청 확인',
+      amount: null, per: '',
+      status: '확인 필요', statusType: 'check',
+      desc: '교육청 입학준비금과 별개로 구청이 따로 주는 돈이 있습니다.',
+      note: '예: 동대문구 셋째 초 30만원, 서대문구 셋째 20만원, 강동구 넷째 50만원. 사는 구청에 ‘다자녀 입학축하금’으로 문의하세요.',
+      how: '주민센터 또는 구청 교육지원 부서',
+      link: 'https://www.gov.kr', linkLabel: '정부24'
+    });
+  }
+
+  /* --- 자동차 취득세 (조건부) --- */
+  if (children >= 2) cards.push({
+    id: 'car', group: 'cond', icon: '🚗',
+    title: '자동차 취득세 감면',
+    basis: children >= 3 ? '3자녀 이상 100%' : (children === 2 ? '2자녀 50%' : '대상 아님'),
+    amount: children >= 3 ? (car === 'large' ? 2000000 : 1400000) : (children === 2 ? (car === 'large' ? null : 700000) : 0),
+    amountText: (children === 2 && car === 'large') ? '취득세의 50%' : null,
+    per: children >= 3 || (children === 2 && car !== 'large') ? '까지' : '',
+    status: children >= 3 || children === 2 ? '차량 구입 시' : '대상 아님', statusType: 'check',
+    desc: children >= 3
+      ? (car === 'large' ? '7~10인승 승용·승합·1t 화물은 취득세 200만원까지 전액 면제됩니다.' : '6인승 이하 승용차는 취득세 140만원 한도로 전액 면제됩니다.')
+      : (children === 2 ? '2자녀는 취득세의 50%를 감면받습니다(6인승 이하 70만원 한도).' : '자녀 2명 이상이어야 합니다.'),
+    note: '2027년 12월 31일까지 취득·등록분. 3자녀가 7~10인승 차량을 사면 취득세 200만원 초과분은 85%만 감면. 등록 후 1년 안에 팔면 감면액을 토해내야 합니다.',
+    how: '차량 등록 시 시·군 차량등록사업소에서 감면신청서 + 가족관계증명서 제출',
+    link: 'https://www.gov.kr/portal/service/serviceInfo/131200000008', linkLabel: '정부24'
+  });
+  else notEligible.push('자동차 취득세 감면 — 자녀 2명 이상이어야 합니다.');
+
+  /* --- 특별공급 --- */
+  cards.push({
+    id: 'housing', group: 'info', icon: '🏠',
+    title: '다자녀 특별공급 청약',
+    basis: children >= 2 ? '미성년 2명 이상 · 무주택' : '자녀 2명 이상 필요',
+    amount: null, per: '',
+    status: children >= 2 ? '자격 해당' : '대상 아님', statusType: children >= 2 ? 'now' : 'check',
+    desc: '민영주택은 소득 기준 없이 청약할 수 있고, 물량의 10%가 다자녀 몫입니다.',
+    note: '공고일 기준 만 19세 미만 자녀 2명 이상 + 세대원 전원 무주택. 공공분양은 소득 120%(맞벌이 130%) 이하. 배점은 미성년 자녀 수가 최대 40점으로 가장 큽니다.',
+    how: '청약홈(applyhome.co.kr)에서 단지별 공고 확인',
+    link: 'https://www.applyhome.co.kr', linkLabel: '청약홈'
+  });
+
+  /* --- 다자녀 카드 --- */
+  var cardInfo = cardRule(region, children);
+  cards.push({
+    id: 'multicard', group: 'info', icon: '💳',
+    title: cardInfo.title, basis: cardInfo.basis,
+    amount: null, per: '',
+    status: children >= 2 ? '발급 가능' : '자녀 2명 이상', statusType: children >= 2 ? 'now' : 'check',
+    desc: cardInfo.desc,
+    note: cardInfo.note,
+    how: cardInfo.how, link: cardInfo.link, linkLabel: cardInfo.linkLabel
+  });
+
+  /* --- 공공시설 --- */
+  cards.push({
+    id: 'facility', group: 'info', icon: '🎟️',
+    title: '공공시설·문화시설 감면',
+    basis: '자녀 2명 이상(지자체별)',
+    amount: null, per: '',
+    status: '지자체별', statusType: 'check',
+    desc: '체육시설·주차장·공원·공연장 이용료를 무료 또는 반값에 쓰는 항목입니다.',
+    note: '서울은 다둥이행복카드로 서울대공원·식물원·시립체육시설 무료, 공영주차장 50%. 대전은 꿈나무사랑카드로 도시철도 무료. 경기·인천·부산·세종은 시·군·구 조례를 확인하세요.',
+    how: '거주지 구청·시청 다자녀 담당 부서',
+    link: 'https://www.gov.kr', linkLabel: '정부24'
+  });
+
+  /* --- 합계 --- */
+  var annual = 0, once = 0;
+  cards.forEach(function (c) {
+    if (c.amount == null || c.amount <= 0) return;
+    if (c.group === 'annual') annual += c.amount;
+    if (c.group === 'one') once += c.amount;
+  });
+
+  return {
+    cards: cards, notEligible: notEligible,
+    annual: annual, once: once, firstYear: annual + once,
+    meta: {
+      children: children, age9: age9, region: region,
+      caseText: DATA.regionName[region] + ' · 자녀 ' + (children >= 4 ? '4명 이상' : children + '명') + ' · ' +
+        (entryWhen === '2027' ? '2027년 입학 예정' : entryWhen === 'now' ? '초등 재학 중' : '입학 예정 없음')
+    }
+  };
+}
+
+function waterRule(region, gg, bgu, children, billW, billS) {
+  var base = { title: '수도요금 감면', basis: '', monthly: 0, desc: '', note: '', how: '', link: '', linkLabel: '', reason: '' };
+  if (region === 'seoul') {
+    if (children < 2) { base.reason = '서울은 18세 이하 자녀 2명 이상이어야 합니다.'; return base; }
+    base.title = '하수도 사용료 30% 감면';
+    base.basis = '18세 이하 자녀 2명 이상';
+    base.monthly = Math.round(billS * 0.30);
+    base.desc = '고지서의 하수도 사용료에서 30%가 빠집니다.';
+    base.note = '2026년 3월 납기분부터 3자녀→2자녀로 확대됐습니다. 상수도 요금과 물이용부담금은 감면 대상이 아닙니다. 하수도분은 입력한 금액(기본 8,000원) 기준입니다.';
+    base.how = '주민센터 방문 또는 아리수 사이버고객센터 온라인 신청';
+    base.link = 'https://i121.seoul.go.kr'; base.linkLabel = '아리수 고객센터';
+    return base;
+  }
+  if (region === 'incheon') {
+    if (children < 2) { base.reason = '인천은 18세 이하 자녀 2명 이상이어야 합니다.'; return base; }
+    var r = children >= 3 ? 0.20 : 0.10;
+    base.title = '하수도 사용료 ' + (children >= 3 ? '20%' : '10%') + ' 감면';
+    base.basis = '18세 이하 자녀 ' + (children >= 3 ? '3명 이상' : '2명');
+    base.monthly = Math.round(billS * r);
+    base.desc = '하수도 사용료에서 ' + (children >= 3 ? '20%' : '10%') + '가 빠집니다.';
+    base.note = '3자녀 20%, 2자녀 10%. 상수도 요금과 물이용부담금은 감면 대상이 아닙니다.';
+    base.how = '행정복지센터 또는 인천 상수도 사이버민원센터';
+    base.link = 'https://minwon.waterworksh.incheon.kr'; base.linkLabel = '인천 상수도';
+    return base;
+  }
+  if (region === 'daejeon') {
+    if (children < 2) { base.reason = '대전은 자녀 2명 이상(막내 18세 이하)이어야 합니다.'; return base; }
+    base.title = '상수도 요금 ' + (children >= 3 ? '30%' : '10%') + ' 감면';
+    base.basis = '자녀 ' + (children >= 3 ? '3명 이상' : '2명') + ' · 막내 18세 이하';
+    base.monthly = children >= 3 ? 7800 : 2600;
+    base.desc = '상수도 요금에서 ' + (children >= 3 ? '30%' : '10%') + '가 빠집니다.';
+    base.note = '아파트 평균 사용량 기준 시의 추정 금액(3자녀 월 7,800원·2자녀 월 2,600원)입니다. 실제 금액은 사용량에 따라 달라집니다.';
+    base.how = '정부24 또는 대전시 상수도 지역사업소·주민센터';
+    base.link = 'https://www.waterworks.daejeon.kr'; base.linkLabel = '대전 상수도';
+    return base;
+  }
+  if (region === 'sejong') {
+    if (children < 3) { base.reason = '세종은 자녀 3명 이상이어야 합니다.'; return base; }
+    base.title = '상수도 요금 감면';
+    base.basis = '자녀 3명 이상(1명 이상 19세 미만)';
+    base.monthly = 2000;
+    base.desc = '상수도 요금이 매달 2,000원 경감됩니다.';
+    base.note = '정액 감면입니다. 세종시 조례 기준.';
+    base.how = '정부24 온라인 또는 주민센터';
+    base.link = 'https://www.sejong.go.kr'; base.linkLabel = '세종시';
+    return base;
+  }
+  if (region === 'busan') {
+    if (children < 3) { base.reason = '부산은 18세 미만 자녀 3명 이상이어야 합니다.'; return base; }
+    base.title = '상수도 요금 감면';
+    base.basis = '18세 미만 자녀 3명 이상';
+    base.monthly = 16490;
+    base.desc = '가정용 10㎥에 해당하는 요금이 매달 빠집니다.';
+    base.note = '2026년 요금 기준 월 16,490원(상수도 9,200 + 하수도 5,800 + 물이용부담금 1,490)입니다.';
+    base.how = '부산 상수도사업본부 홈페이지 또는 주민센터(아파트는 관리사무소에도 통보)';
+    base.link = 'https://www.busan.go.kr/water'; base.linkLabel = '부산 상수도';
+    return base;
+  }
+  if (region === 'gyeonggi') {
+    if (children < 3) { base.reason = '경기 시·군은 대부분 자녀 3명 이상이어야 합니다.'; return base; }
+    if (gg === 'suwon') {
+      base.title = '상수도 요금 지원(수원시)';
+      base.basis = '자녀 3명 이상';
+      base.monthly = 5300;
+      base.desc = '가정용 10㎥에 해당하는 요금이 매달 지원됩니다.';
+      base.note = '수원시 기준 월 5,300원. 다른 시·군은 조례가 달라 금액이 다릅니다.';
+      base.how = '주소지 동 행정복지센터 방문';
+      base.link = 'https://www.suwon.go.kr'; base.linkLabel = '수원시';
+      return base;
+    }
+    base.reason = '경기는 시·군 조례마다 다릅니다. 거주지 시·군청에 ‘다자녀 수도요금’으로 문의하세요.';
+    return base;
+  }
+  base.reason = '이 계산기는 6개 시·도만 확인했습니다. 거주지 상수도사업소에 문의하세요.';
+  return base;
+}
+
+function entryRule(region, gg, bgu, children) {
+  var d = DATA.entry[region] || DATA.entry.other;
+  var out = {
+    name: d.name, amount: d.amount, basis: '', desc: '', note: d.note,
+    status: '신청 필요', statusType: 'now', how: d.how, link: d.link, linkLabel: d.linkLabel
+  };
+  if (region === 'gyeonggi') {
+    var c = DATA.gg[gg];
+    if (!c) {
+      out.amount = 0; out.status = '확인 필요'; out.statusType = 'check';
+      out.basis = '시·군 선택 필요';
+      out.desc = '경기는 시·군마다 사업이 달라서, 시·군을 골라야 금액이 나옵니다.';
+      return out;
+    }
+    out.amount = c.amount; out.basis = c.name + ' · 2026년 기준';
+    out.desc = c.name + ' 초등 1학년 1인당 ' + (c.amount / 10000) + '만원입니다.';
+    return out;
+  }
+  if (region === 'busan') {
+    var g = DATA.busanGu[bgu];
+    if (!g) {
+      out.amount = 0; out.status = '확인 필요'; out.statusType = 'check';
+      out.basis = '구·군 선택 필요';
+      out.desc = '부산은 구·군마다 금액이 달라서, 사는 구·군을 골라야 금액이 나옵니다.';
+      return out;
+    }
+    out.amount = g.amount; out.basis = g.name + ' · 2026년 기준';
+    out.desc = g.name + ' 초등 1학년 1인당 ' + (g.amount / 10000) + '만원입니다.';
+    return out;
+  }
+  if (region === 'sejong') {
+    if (children >= 3) {
+      out.basis = '셋째 이상 자녀'; out.desc = '초등 1학년에 입학하는 셋째 이상 자녀 1인당 20만원(여민전)입니다.';
+    } else {
+      out.amount = 0; out.status = '대상 아님'; out.statusType = 'check';
+      out.basis = '셋째 이상만 해당';
+      out.desc = '세종은 셋째 이상 초등 입학생만 받습니다.';
+    }
+    return out;
+  }
+  if (region === 'daejeon') {
+    out.amount = 0; out.status = '2027 예정'; out.statusType = 'soon';
+    out.basis = '2026년 보편 지원 없음';
+    out.desc = '2026년에는 보편 입학준비금이 없고, 2027년부터 대전에듀카드가 단계 시행됩니다.';
+    return out;
+  }
+  if (region === 'other') {
+    out.amount = 0; out.status = '확인 필요'; out.statusType = 'check';
+    out.basis = '지역 확인 필요';
+    out.desc = '이 계산기는 6개 시·도만 확인했습니다.';
+    return out;
+  }
+  // seoul / incheon
+  out.amount = d.amount; out.basis = '초등 1학년 · 2026년 기준';
+  out.desc = '초등 1학년 1인당 ' + (d.amount / 10000) + '만원(' + d.pay + ')입니다.';
+  if (region === 'incheon') { out.status = '자동 지급'; out.statusType = 'auto'; }
+  return out;
+}
+
+function cardRule(region, children) {
+  if (region === 'seoul') {
+    return {
+      title: '다둥이행복카드', basis: '2자녀 이상 · 막내 18세 이하',
+      desc: '신한·우리카드 또는 신분확인용 앱카드로 발급됩니다.',
+      note: '서울대공원·식물원·과학관·서울상상나라·시립체육시설 입장료 무료, 공영주차장 50%, 서울달 30%, 시립체육 프로그램 50% 감면.',
+      how: '주민센터 또는 카드사 신청(신분증·가족관계증명서)',
+      link: 'https://news.seoul.go.kr/welfare/archives/100261', linkLabel: '서울시 안내'
+    };
+  }
+  if (region === 'daejeon') {
+    return {
+      title: '꿈나무사랑카드', basis: '2자녀 이상 · 막내 18세 이하',
+      desc: '하나은행에서 발급하는 다자녀 우대 카드입니다.',
+      note: '대전 도시철도 요금 면제, 갑천 야외 물놀이장 50%, 다자녀 우대업체에서 2~50% 할인.',
+      how: '하나은행 대전 지점(신분증·등본 또는 가족관계증명서)',
+      link: 'https://www.daejeon.go.kr', linkLabel: '대전시 안내'
+    };
+  }
+  return {
+    title: '지자체 다자녀 카드·우대', basis: '2자녀 이상(지자체별)',
+    desc: '시·도마다 다자녀 카드나 우대업체 할인을 운영합니다.',
+    note: '경기·인천·세종·부산은 시·군·구청 다자녀 담당 부서에 카드 발급과 우대업체 목록을 문의하세요.',
+    how: '거주지 시·군·구청',
+    link: 'https://www.gov.kr', linkLabel: '정부24'
+  };
+}
+
+/* =========================================================
+   3. 포맷 유틸
+   ========================================================= */
+function fmt(n) {
+  if (n == null) return '—';
+  return Math.round(n).toString().replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+}
+function fmtKrw(n) { return fmt(n) + '원'; }
+
+/* =========================================================
+   4. 화면
+   ========================================================= */
+if (typeof document !== 'undefined') {
+  var $ = function (sel, root) { return (root || document).querySelector(sel); };
+  var $$ = function (sel, root) { return Array.prototype.slice.call((root || document).querySelectorAll(sel)); };
+
+  var state = {
+    region: 'daejeon', gg: '', busanGu: '',
+    children: 3, entry: '2027', age9: 0,
+    billE: 60000, billG: 55000, billW: 20000, billS: 8000, transit: 60000,
+    heat: 'gas', car: 'none', adult: 0, extraAdult: false
+  };
+
+  function setSeg(container, attr, value) {
+    $$('button', container).forEach(function (b) {
+      b.setAttribute('aria-pressed', String(b.getAttribute(attr) === String(value)));
+    });
+  }
+
+  function syncSegs() {
+    setSeg($('#regionSeg'), 'data-region', state.region);
+    setSeg($('#childSeg'), 'data-children', state.children);
+    setSeg($('#entrySeg'), 'data-entry', state.entry);
+    setSeg($('#ageSeg'), 'data-age', state.age9);
+    $('#ggWrap').hidden = state.region !== 'gyeonggi';
+    $('#busanWrap').hidden = state.region !== 'busan';
+    $('#ggCity').value = state.gg;
+    $('#busanGu').value = state.busanGu;
+  }
+
+  function statusClass(t) {
+    return t === 'now' ? 'now' : t === 'soon' ? 'soon' : t === 'auto' ? 'auto' : 'check';
+  }
+
+  function cardHTML(c) {
+    var cls = 'card' + (c.group === 'one' ? ' one' : '') + (c.group === 'info' ? ' info' : '') + (c.group === 'cond' ? ' cond' : '') + (c.id === 'gas' ? ' wide' : '');
+    var amountHTML = '';
+    if (c.amountText) {
+      amountHTML = '<div class="amount zero" style="color:var(--ink);font-size:18px">' + c.amountText + '</div>';
+    } else if (c.amount == null) {
+      amountHTML = '<div class="amount zero">' + (c.group === 'info' ? '자격·기회 항목' : '금액 확인 필요') + '</div>';
+    } else if (c.amount === 0) {
+      amountHTML = '<div class="amount zero">0원 <span class="per">' + (c.per || '') + '</span></div>';
+    } else {
+      amountHTML = '<div class="amount">' + fmt(c.amount) + '원' + (c.per ? '<span class="per">' + c.per + '</span>' : '') + '</div>';
+    }
+    return '' +
+      '<article class="' + cls + '">' +
+        '<div class="card-top">' +
+          '<span class="icon" aria-hidden="true">' + c.icon + '</span>' +
+          '<div class="card-title">' +
+            '<h3>' + c.title + '</h3>' +
+            '<div class="basis">' + c.basis + '</div>' +
+          '</div>' +
+          '<span class="chip ' + statusClass(c.statusType) + '">' + c.status + '</span>' +
+        '</div>' +
+        amountHTML +
+        (c.desc ? '<p>' + c.desc + '</p>' : '') +
+        (c.note ? '<div class="note">' + c.note + '</div>' : '') +
+        (c.how ? '<div class="how">' + c.how + (c.link ? ' · <a href="' + c.link + '" target="_blank" rel="noopener">' + (c.linkLabel || '안내') + '</a>' : '') + '</div>' : '') +
+      '</article>';
+  }
+
+  var lastModel = null;
+
+  function render() {
+    var m = computeBenefit(state);
+    lastModel = m;
+
+    $('#heroAmount').innerHTML = fmt(m.firstYear) + '원<small>/1년차</small>';
+    $('#heroAnnual').textContent = fmtKrw(m.annual);
+    $('#heroOnce').textContent = fmtKrw(m.once);
+    $('#heroCase').textContent = m.meta.caseText;
+
+    $('#sumAnnual').textContent = fmtKrw(m.annual);
+    $('#sumOnce').textContent = fmtKrw(m.once);
+    $('#sumYear').textContent = fmtKrw(m.firstYear);
+    $('#resultMeta').textContent = m.meta.caseText;
+
+    var list = $('#cardList');
+    var main = m.cards.filter(function (c) {
+      return (c.group === 'annual' && c.amount > 0) || c.group === 'one';
+    });
+    var cond = m.cards.filter(function (c) { return c.group === 'cond'; });
+    var info = m.cards.filter(function (c) { return c.group === 'info'; });
+    var subHead = function (t) { return '<div class="subhead">' + t + '</div>'; };
+    list.innerHTML = main.map(cardHTML).join('') +
+      (cond.length ? subHead('조건이 맞을 때 — 합계에 넣지 않았어요') + cond.map(cardHTML).join('') : '') +
+      (info.length ? subHead('금액이 정해지지 않은 자격·기회') + info.map(cardHTML).join('') : '');
+
+    var why = m.notEligible;
+    $('#whyList').innerHTML = why.length
+      ? why.map(function (t) { return '<li>' + t + '</li>'; }).join('')
+      : '<li>지금 조건에서는 빠지는 항목이 없습니다.</li>';
+    $('#whyBox').hidden = why.length === 0;
+
+    renderCompare();
+  }
+
+  function renderCompare() {
+    var rows = [];
+    var max = 1;
+    [1, 2, 3, 4].forEach(function (n) {
+      var s = {
+        region: state.region, gg: state.gg, busanGu: state.busanGu,
+        children: n, entry: state.entry, age9: Math.min(state.age9, n),
+        billE: state.billE, billG: state.billG, billW: state.billW, billS: state.billS,
+        transit: state.transit, heat: state.heat, car: state.car, adult: state.adult
+      };
+      var r = computeBenefit(s);
+      rows.push({ n: n, total: r.firstYear });
+      if (r.firstYear > max) max = r.firstYear;
+    });
+    $('#compareBox').innerHTML = rows.map(function (r) {
+      var pct = Math.max(2, Math.round(r.total / max * 100));
+      var cur = r.n === state.children;
+      return '<div class="barrow">' +
+        '<span class="lab">' + (r.n >= 4 ? '4명+' : r.n + '명') + '</span>' +
+        '<div class="bartrack"><div class="barfill' + (cur ? '' : ' dim') + '" style="width:' + pct + '%"></div></div>' +
+        '<span class="barval">' + fmt(r.total) + '원</span>' +
+      '</div>';
+    }).join('') +
+    '<p>같은 지역·같은 조건에서 자녀 수만 바꾼 1년차 합계입니다. 1명과 3명의 차이가 곧 ‘신청 안 해서 버리는 돈’입니다.</p>';
+  }
+
+  function toast(msg) {
+    var t = $('#toast');
+    t.textContent = msg;
+    t.classList.add('on');
+    setTimeout(function () { t.classList.remove('on'); }, 2200);
+  }
+
+  function shareText() {
+    var m = lastModel;
+    var lines = [];
+    lines.push('[우리 집 다자녀·입학 지원금 역산]');
+    lines.push(m.meta.caseText);
+    lines.push('· 1년차 혜택: ' + fmtKrw(m.firstYear));
+    lines.push('  - 매년 반복 ' + fmtKrw(m.annual) + ' / 1회성 ' + fmtKrw(m.once));
+    m.cards.filter(function (c) { return c.amount > 0 && (c.group === 'annual' || c.group === 'one'); }).forEach(function (c) {
+      lines.push('· ' + c.title + ' ' + fmtKrw(c.amount) + ' ' + (c.per || ''));
+    });
+    lines.push('2026.12.1 확인 기준 · 2027학년도 금액은 공고로 확정');
+    return lines.join('\n');
+  }
+
+  function bind() {
+    $('#regionSeg').addEventListener('click', function (e) {
+      var b = e.target.closest('button[data-region]');
+      if (!b) return;
+      state.region = b.getAttribute('data-region');
+      if (state.region !== 'gyeonggi') state.gg = state.gg || '';
+      if (state.region !== 'busan') state.busanGu = state.busanGu || '';
+      syncSegs(); render();
+    });
+    $('#ggCity').addEventListener('change', function (e) { state.gg = e.target.value; render(); });
+    $('#busanGu').addEventListener('change', function (e) { state.busanGu = e.target.value; render(); });
+    $('#childSeg').addEventListener('click', function (e) {
+      var b = e.target.closest('button[data-children]');
+      if (!b) return;
+      state.children = Number(b.getAttribute('data-children'));
+      if (state.age9 > state.children) state.age9 = state.children;
+      syncSegs(); render();
+    });
+    $('#entrySeg').addEventListener('click', function (e) {
+      var b = e.target.closest('button[data-entry]');
+      if (!b) return;
+      state.entry = b.getAttribute('data-entry');
+      syncSegs(); render();
+    });
+    $('#ageSeg').addEventListener('click', function (e) {
+      var b = e.target.closest('button[data-age]');
+      if (!b) return;
+      state.age9 = Math.min(Number(b.getAttribute('data-age')), state.children);
+      syncSegs(); render();
+    });
+
+    ['billE', 'billG', 'billW', 'billS', 'transit'].forEach(function (id) {
+      $('#' + id).addEventListener('input', function (e) {
+        state[id] = Math.max(0, Number(e.target.value) || 0);
+        render();
+      });
+    });
+    $('#heat').addEventListener('change', function (e) { state.heat = e.target.value; render(); });
+    $('#car').addEventListener('change', function (e) { state.car = e.target.value; render(); });
+    $('#adult').addEventListener('change', function (e) { state.adult = Number(e.target.value) || 0; render(); });
+
+    $('#shareBtn').addEventListener('click', function () {
+      var text = shareText();
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(function () { toast('복사했어요. 붙여넣기만 하면 됩니다.'); })
+          .catch(function () { fallbackCopy(text); });
+      } else { fallbackCopy(text); }
+    });
+    $('#printBtn').addEventListener('click', function () { window.print(); });
+    $('#resetBtn').addEventListener('click', function () {
+      state = {
+        region: 'daejeon', gg: '', busanGu: '',
+        children: 3, entry: '2027', age9: 0,
+        billE: 60000, billG: 55000, billW: 20000, billS: 8000, transit: 60000,
+        heat: 'gas', car: 'none', adult: 0
+      };
+      $('#billE').value = 60000; $('#billG').value = 55000; $('#billW').value = 20000;
+      $('#billS').value = 8000; $('#transit').value = 60000;
+      $('#heat').value = 'gas'; $('#car').value = 'none'; $('#adult').value = '0';
+      syncSegs(); render(); toast('초기화했어요.');
+    });
+  }
+
+  function fallbackCopy(text) {
+    var ta = document.createElement('textarea');
+    ta.value = text;
+    ta.style.position = 'fixed'; ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    ta.select();
+    try { document.execCommand('copy'); toast('복사했어요.'); } catch (err) { toast('복사가 안 되면 화면을 길게 눌러 복사하세요.'); }
+    document.body.removeChild(ta);
+  }
+
+  bind();
+  syncSegs();
+  render();
+}
+
+if (typeof module !== 'undefined' && module.exports) {
+  module.exports = { computeBenefit: computeBenefit, DATA: DATA, fmt: fmt };
+}
+</script>
+</body>
+</html>
